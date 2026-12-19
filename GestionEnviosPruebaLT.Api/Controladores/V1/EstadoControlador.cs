@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using GestionEnviosPruebaLT.Api.Envoltorios;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
@@ -18,18 +19,19 @@ public class EstadoControlador : ControllerBase
 
     [HttpGet]
     [EndpointSummary("Consulta la disponibilidad de la API.")]
-    [ProducesResponseType<RespuestaEstado>(StatusCodes.Status200OK)]
-    [ProducesResponseType<RespuestaEstado>(StatusCodes.Status503ServiceUnavailable)]
-    public async Task<ActionResult<RespuestaEstado>> ConsultarEstadoAsync(CancellationToken cancelacion)
+    [ProducesResponseType<RespuestaApi<RespuestaEstado>>(StatusCodes.Status200OK, "application/json")]
+    [ProducesResponseType<ProblemaApi>(StatusCodes.Status503ServiceUnavailable, "application/problem+json")]
+    public async Task<ActionResult<RespuestaApi<RespuestaEstado>>> ConsultarEstadoAsync(CancellationToken cancelacion)
     {
         HealthReport informe = await _verificadorEstado.CheckHealthAsync(cancelacion);
 
         if (informe.Status == HealthStatus.Unhealthy)
         {
-            return StatusCode(StatusCodes.Status503ServiceUnavailable, new RespuestaEstado("No disponible"));
+            return StatusCode(StatusCodes.Status503ServiceUnavailable, new ProblemaApi(HttpContext, 503));
         }
 
-        return Ok(new RespuestaEstado("Disponible"));
+        RespuestaEstado estado = new RespuestaEstado("Disponible");
+        return Ok(new RespuestaApi<RespuestaEstado>(estado));
     }
 }
 

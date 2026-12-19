@@ -1,4 +1,10 @@
+using System.Globalization;
 using Asp.Versioning;
+using FluentValidation;
+using GestionEnviosPruebaLT.Api.Envoltorios;
+using GestionEnviosPruebaLT.Api.Excepciones;
+using GestionEnviosPruebaLT.Api.Validadores;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.OpenApi;
 
 namespace GestionEnviosPruebaLT.Api.Extensiones;
@@ -7,7 +13,16 @@ public static class ServiciosApi
 {
     public static void RegistrarServiciosApi(this IServiceCollection servicios, string nombreAplicacion)
     {
-        servicios.AddControllers();
+        servicios.AddExceptionHandler<ManejadorGlobalExcepciones>();
+        servicios.AddProblemDetails();
+        ValidatorOptions.Global.LanguageManager.Culture = CultureInfo.GetCultureInfo("es");
+        servicios.AddValidatorsFromAssemblyContaining<FiltroValidacion>();
+        servicios.AddControllers(opciones => opciones.Filters.Add<FiltroValidacion>())
+            .ConfigureApiBehaviorOptions(opciones =>
+            {
+                opciones.SuppressMapClientErrors = true;
+                opciones.InvalidModelStateResponseFactory = CrearRespuestaDatosInvalidos;
+            });
         servicios.AddHealthChecks();
 
         servicios.AddApiVersioning(opciones =>
@@ -30,5 +45,18 @@ public static class ServiciosApi
                 Version = "v1"
             });
         });
+    }
+
+    private static IActionResult CrearRespuestaDatosInvalidos(ActionContext contexto)
+    {
+        string[] errores = contexto.ModelState
+            .Where(campo => campo.Value?.Errors.Count > 0)
+            .Select(campo => string.IsNullOrEmpty(campo.Key) || campo.Key == "$"
+                ? "El cuerpo de la solicitud es obligatorio y debe contener JSON válido."
+                : $"El campo {campo.Key} es obligatorio o tiene un formato incorrecto.")
+            .ToArray();
+
+        ProblemaApi problema = new ProblemaApi(contexto.HttpContext, 400, errores: errores);
+        return new BadRequestObjectResult(problema);
     }
 }
