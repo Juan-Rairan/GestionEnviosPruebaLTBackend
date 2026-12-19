@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="GestionEnviosPruebaLT.Api/GestionEnviosPruebaLT.Api.csproj" />
+  <Project Path="GestionEnviosPruebaLT.Aplicacion/GestionEnviosPruebaLT.Aplicacion.csproj" />
+  <Project Path="GestionEnviosPruebaLT.Dominio/GestionEnviosPruebaLT.Dominio.csproj" />
+  <Project Path="GestionEnviosPruebaLT.Infraestructura/GestionEnviosPruebaLT.Infraestructura.csproj" />
+  <Project Path="GestionEnviosPruebaLT.PruebasUnitarias/GestionEnviosPruebaLT.PruebasUnitarias.csproj" />
+</Solution>
