@@ -24,6 +24,7 @@ public class ManejadorGlobalExcepciones : IExceptionHandler
                 errores: validacion.Errors.Select(error => error.ErrorMessage).Distinct().ToArray()),
             BadHttpRequestException solicitud => new ProblemaApi(contexto, solicitud.StatusCode),
             CredencialesInvalidasExcepcion => new ProblemaApi(contexto, 401, mensaje: MensajeApi.CredencialesInvalidas),
+            SesionInvalidaExcepcion => new ProblemaApi(contexto, 401),
             RecursoNoEncontradoExcepcion => new ProblemaApi(contexto, 404, excepcion.Message),
             ConflictoExcepcion => new ProblemaApi(contexto, 409, excepcion.Message),
             ReglaNegocioExcepcion => new ProblemaApi(contexto, 422, excepcion.Message),

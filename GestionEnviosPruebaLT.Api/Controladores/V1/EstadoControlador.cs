@@ -7,7 +7,7 @@ namespace GestionEnviosPruebaLT.Api.Controladores.V1;
 
 [ApiController]
 [ApiVersion(1.0)]
-[Route("api/v{version:apiVersion}/estado")]
+[Route("api/v{version:apiVersion}")]
 public class EstadoControlador : ControllerBase
 {
     private readonly HealthCheckService _verificadorEstado;
@@ -17,11 +17,11 @@ public class EstadoControlador : ControllerBase
         _verificadorEstado = verificadorEstado;
     }
 
-    [HttpGet]
+    [HttpGet("obtenerEstado")]
     [EndpointSummary("Consulta la disponibilidad de la API.")]
     [ProducesResponseType<RespuestaApi<RespuestaEstado>>(StatusCodes.Status200OK, "application/json")]
     [ProducesResponseType<ProblemaApi>(StatusCodes.Status503ServiceUnavailable, "application/problem+json")]
-    public async Task<ActionResult<RespuestaApi<RespuestaEstado>>> ConsultarEstadoAsync(CancellationToken cancelacion)
+    public async Task<ActionResult<RespuestaApi<RespuestaEstado>>> ObtenerEstadoAsync(CancellationToken cancelacion)
     {
         HealthReport informe = await _verificadorEstado.CheckHealthAsync(cancelacion);
 

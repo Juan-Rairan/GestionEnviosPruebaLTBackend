@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json.Serialization;
 using Asp.Versioning;
 using FluentValidation;
 using GestionEnviosPruebaLT.Api.Envoltorios;
@@ -18,6 +19,11 @@ public static class ServiciosApi
         ValidatorOptions.Global.LanguageManager.Culture = CultureInfo.GetCultureInfo("es");
         servicios.AddValidatorsFromAssemblyContaining<FiltroValidacion>();
         servicios.AddControllers(opciones => opciones.Filters.Add<FiltroValidacion>())
+            .AddJsonOptions(opciones =>
+            {
+                opciones.JsonSerializerOptions.NumberHandling = JsonNumberHandling.Strict;
+                opciones.JsonSerializerOptions.UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow;
+            })
             .ConfigureApiBehaviorOptions(opciones =>
             {
                 opciones.SuppressMapClientErrors = true;
@@ -39,6 +45,14 @@ public static class ServiciosApi
 
         servicios.AddSwaggerGen(opciones =>
         {
+            opciones.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+            {
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                Description = "Pegue el token de acceso obtenido al iniciar sesión."
+            });
+            opciones.OperationFilter<DocumentacionOperaciones>();
             opciones.SwaggerDoc("v1", new OpenApiInfo
             {
                 Title = nombreAplicacion,

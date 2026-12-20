@@ -15,4 +15,5 @@ public record MensajeApi(string Codigo, string Texto)
     public static readonly MensajeApi FormatoNoAdmitido = new("ENV011", "El formato del contenido no es compatible.");
     public static readonly MensajeApi ServicioNoDisponible = new("ENV012", "El servicio no está disponible.");
     public static readonly MensajeApi SolicitudRechazada = new("ENV013", "No se pudo atender la solicitud.");
+    public static readonly MensajeApi EnvioRegistrado = new("ENV014", "El envío se registró correctamente.");
 }

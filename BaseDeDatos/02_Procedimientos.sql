@@ -63,16 +63,16 @@ BEGIN
             ('VALOR_KILOGRAMO_ADICIONAL', 'TARIFA', 2000, N'Precio en COP por kilogramo adicional'),
             ('VOLUMEN_MAXIMO', 'LIMITES', 1.2, N'Volumen máximo en metros cúbicos'),
             ('VALOR_DECLARADO_MAXIMO', 'LIMITES', 1500000, N'Tope del último rango en COP'),
-            ('TASA_IVA', 'IMPUESTOS', 0.19, N'Fracción del subtotal correspondiente al IVA'),
+            ('TASA_IVA', 'IMPUESTOS', 19.00, N'Porcentaje de IVA sobre el subtotal'),
             ('RANGO_01_HASTA', 'RECARGOS', 100000, N'Límite superior del primer rango'),
-            ('RANGO_01_PORCENTAJE', 'RECARGOS', 0.01, N'Fracción del bruto en el primer rango'),
+            ('RANGO_01_PORCENTAJE', 'RECARGOS', 1.00, N'Porcentaje del bruto en el primer rango'),
             ('RANGO_02_HASTA', 'RECARGOS', 500000, N'Límite superior del segundo rango'),
-            ('RANGO_02_PORCENTAJE', 'RECARGOS', 0.015, N'Fracción del bruto en el segundo rango'),
+            ('RANGO_02_PORCENTAJE', 'RECARGOS', 1.50, N'Porcentaje del bruto en el segundo rango'),
             ('RANGO_03_HASTA', 'RECARGOS', 750000, N'Límite superior del tercer rango'),
-            ('RANGO_03_PORCENTAJE', 'RECARGOS', 0.025, N'Fracción del bruto en el tercer rango'),
+            ('RANGO_03_PORCENTAJE', 'RECARGOS', 2.50, N'Porcentaje del bruto en el tercer rango'),
             ('RANGO_04_HASTA', 'RECARGOS', 1000000, N'Límite superior del cuarto rango'),
-            ('RANGO_04_PORCENTAJE', 'RECARGOS', 0.03, N'Fracción del bruto en el cuarto rango'),
-            ('RANGO_05_PORCENTAJE', 'RECARGOS', 0.04, N'Fracción del bruto en el último rango')
+            ('RANGO_04_PORCENTAJE', 'RECARGOS', 3.00, N'Porcentaje del bruto en el cuarto rango'),
+            ('RANGO_05_PORCENTAJE', 'RECARGOS', 4.00, N'Porcentaje del bruto en el último rango')
         ) AS Parametros(Codigo, Grupo, Valor, Descripcion)
         WHERE NOT EXISTS (SELECT 1 FROM dbo.Parametros_PAR WHERE PAR_Codigo = Parametros.Codigo);
 
@@ -88,7 +88,11 @@ CREATE OR ALTER PROCEDURE dbo.paConsultarParametros
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT PAR_Codigo AS Codigo, PAR_Valor AS Valor, CONVERT(BIGINT, PAR_Version) AS Version
+    -- El dominio trabaja con fracciones; en la tabla se editan porcentajes.
+    SELECT PAR_Codigo AS Codigo,
+        CASE WHEN PAR_Codigo = 'TASA_IVA' OR PAR_Codigo LIKE 'RANGO[_]%[_]PORCENTAJE'
+            THEN PAR_Valor / 100.00 ELSE PAR_Valor END AS Valor,
+        (SELECT MAX(CONVERT(BIGINT, PAR_Version)) FROM dbo.Parametros_PAR WITH (HOLDLOCK)) AS Version
     FROM dbo.Parametros_PAR WITH (HOLDLOCK)
     WHERE PAR_Activo = 1;
 END;

@@ -2,6 +2,7 @@ using GestionEnviosPruebaLT.Aplicacion.Puertos.Salida;
 using GestionEnviosPruebaLT.Infraestructura.Persistencia;
 using GestionEnviosPruebaLT.Infraestructura.Persistencia.DatosIniciales;
 using GestionEnviosPruebaLT.Infraestructura.Persistencia.Repositorios;
+using GestionEnviosPruebaLT.Infraestructura.Seguridad;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -16,6 +17,10 @@ public static class ServiciosPersistencia
         servicios.AddScoped<CargaInicial>();
         servicios.AddScoped<IRepositorioCatalogos, RepositorioCatalogos>();
         servicios.AddScoped<IRepositorioParametrosTarifarios, RepositorioParametrosTarifarios>();
+        servicios.AddScoped<IRepositorioSesiones, RepositorioSesiones>();
+        servicios.AddScoped<IRepositorioVentas, RepositorioVentas>();
+        servicios.AddScoped<IRepositorioConsultas, RepositorioConsultas>();
+        servicios.AddScoped<ISeguridadSesion, SeguridadSesion>();
     }
 
     public static async Task InicializarPersistenciaAsync(this IServiceProvider servicios,
