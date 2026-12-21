@@ -118,4 +118,6 @@ La consola muestra la ubicación de `coverage.cobertura.xml` dentro de `TestResu
 
 Usé arquitectura hexagonal para poder probar la liquidación sin depender de SQL Server. **Dominio** contiene las reglas, **Aplicación** coordina los casos de uso y define los puertos, **Infraestructura** implementa la persistencia con Dapper y **Api** expone los controladores HTTP.
 
+Los validadores de FluentValidation están junto a los comandos y consultas de **Aplicación**. El filtro `Api/Filtros/FiltroValidacion.cs` los ejecuta antes de la acción del controlador. Un teléfono con formato incorrecto devuelve `400`; un paquete que supera el volumen máximo permitido por **Dominio** devuelve `422`.
+
 La venta y los consecutivos se guardan en una misma transacción. Si falla el registro, se revierten ambos números. La API también recalcula la tarifa y devuelve `409` si cambió desde la cotización, para que el operador confirme el nuevo valor.

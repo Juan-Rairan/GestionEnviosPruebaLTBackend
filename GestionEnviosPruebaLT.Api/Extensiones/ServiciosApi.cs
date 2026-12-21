@@ -4,7 +4,7 @@ using Asp.Versioning;
 using FluentValidation;
 using GestionEnviosPruebaLT.Api.Envoltorios;
 using GestionEnviosPruebaLT.Api.Excepciones;
-using GestionEnviosPruebaLT.Api.Validadores;
+using GestionEnviosPruebaLT.Api.Filtros;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.OpenApi;
 
@@ -17,7 +17,6 @@ public static class ServiciosApi
         servicios.AddExceptionHandler<ManejadorGlobalExcepciones>();
         servicios.AddProblemDetails();
         ValidatorOptions.Global.LanguageManager.Culture = CultureInfo.GetCultureInfo("es");
-        servicios.AddValidatorsFromAssemblyContaining<FiltroValidacion>();
         servicios.AddControllers(opciones => opciones.Filters.Add<FiltroValidacion>())
             .AddJsonOptions(opciones =>
             {

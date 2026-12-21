@@ -1,7 +1,6 @@
 using FluentValidation;
-using GestionEnviosPruebaLT.Aplicacion.CasosDeUso.Autenticacion.Comandos;
 
-namespace GestionEnviosPruebaLT.Api.Validadores;
+namespace GestionEnviosPruebaLT.Aplicacion.CasosDeUso.Autenticacion.Comandos;
 
 public class IniciarSesionValidador : AbstractValidator<IniciarSesionComando>
 {

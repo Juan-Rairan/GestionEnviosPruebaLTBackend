@@ -2,7 +2,7 @@ using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Mvc.Filters;
 
-namespace GestionEnviosPruebaLT.Api.Validadores;
+namespace GestionEnviosPruebaLT.Api.Filtros;
 
 public class FiltroValidacion : IAsyncActionFilter
 {
