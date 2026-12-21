@@ -1,5 +1,10 @@
 USE [GestionEnviosPruebaLT];
 GO
+-- =============================================
+-- Author: Juan Camilo Rairan
+-- Create date: 2026-12-20
+-- Description: Recupera los datos originales del envio para reimprimir la guia o la factura
+-- =============================================
 CREATE OR ALTER PROCEDURE dbo.paConsultarEnvio @NumeroRemesa BIGINT
 AS
 BEGIN
@@ -24,6 +29,11 @@ BEGIN
     WHERE ENV_NumeroRemesa = @NumeroRemesa AND ENV_Activo = 1 AND PEN_Activo = 1;
 END;
 GO
+-- =============================================
+-- Author: Juan Camilo Rairan
+-- Create date: 2026-12-20
+-- Description: Consulta las ventas por pagina con los filtros del reporte
+-- =============================================
 CREATE OR ALTER PROCEDURE dbo.paConsultarVentas
     @Pagina INT, @TamanoPagina INT, @NumeroRemesa BIGINT = NULL,
     @Desde DATETIME2 = NULL, @HastaExclusivo DATETIME2 = NULL,

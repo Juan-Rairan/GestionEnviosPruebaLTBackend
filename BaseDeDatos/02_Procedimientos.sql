@@ -1,5 +1,10 @@
 USE [GestionEnviosPruebaLT];
 GO
+-- =============================================
+-- Author: Juan Camilo Rairan
+-- Create date: 2026-12-18
+-- Description: Agrega los datos iniciales que faltan sin modificar los existentes
+-- =============================================
 CREATE OR ALTER PROCEDURE dbo.paCargarDatosIniciales
     @HashOperador NVARCHAR(512),
     @HashCoordinador NVARCHAR(512)
@@ -84,6 +89,11 @@ BEGIN
     END CATCH
 END;
 GO
+-- =============================================
+-- Author: Juan Camilo Rairan
+-- Create date: 2026-12-18
+-- Description: Consulta las tarifas vigentes y su version para liquidar el envio
+-- =============================================
 CREATE OR ALTER PROCEDURE dbo.paConsultarParametros
 AS
 BEGIN
@@ -97,6 +107,11 @@ BEGIN
     WHERE PAR_Activo = 1;
 END;
 GO
+-- =============================================
+-- Author: Juan Camilo Rairan
+-- Create date: 2026-12-18
+-- Description: Lista las ciudades disponibles para el origen y el destino
+-- =============================================
 CREATE OR ALTER PROCEDURE dbo.paConsultarCiudades
 AS
 BEGIN
@@ -105,6 +120,11 @@ BEGIN
     FROM dbo.Ciudades_PAR WHERE CIU_Activo = 1 ORDER BY CIU_Nombre;
 END;
 GO
+-- =============================================
+-- Author: Juan Camilo Rairan
+-- Create date: 2026-12-18
+-- Description: Lista los tipos de documento permitidos para registrar un envio
+-- =============================================
 CREATE OR ALTER PROCEDURE dbo.paConsultarTiposDocumento
 AS
 BEGIN

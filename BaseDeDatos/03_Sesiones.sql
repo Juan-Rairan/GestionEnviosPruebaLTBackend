@@ -1,5 +1,10 @@
 USE [GestionEnviosPruebaLT];
 GO
+-- =============================================
+-- Author: Juan Camilo Rairan
+-- Create date: 2026-12-19
+-- Description: Busca la cuenta activa para validar la clave del usuario
+-- =============================================
 CREATE OR ALTER PROCEDURE dbo.paConsultarUsuario @Usuario NVARCHAR(80)
 AS
 BEGIN
@@ -8,6 +13,11 @@ BEGIN
     FROM dbo.Usuarios_ENV WHERE USU_NombreUsuario = @Usuario AND USU_Activo = 1;
 END;
 GO
+-- =============================================
+-- Author: Juan Camilo Rairan
+-- Create date: 2026-12-19
+-- Description: Consulta los roles activos del usuario
+-- =============================================
 CREATE OR ALTER PROCEDURE dbo.paConsultarRolesUsuario @IdUsuario BIGINT
 AS
 BEGIN
@@ -17,6 +27,11 @@ BEGIN
     WHERE URO_IdUsuario = @IdUsuario AND URO_Activo = 1 AND ROL_Activo = 1;
 END;
 GO
+-- =============================================
+-- Author: Juan Camilo Rairan
+-- Create date: 2026-12-19
+-- Description: Guarda el hash del token de renovacion y la fecha de vencimiento
+-- =============================================
 CREATE OR ALTER PROCEDURE dbo.paRegistrarSesion
     @IdUsuario BIGINT, @Hash BINARY(32), @Expiracion DATETIME2
 AS
@@ -26,6 +41,11 @@ BEGIN
     VALUES (@IdUsuario, @Hash, @Expiracion, @IdUsuario);
 END;
 GO
+-- =============================================
+-- Author: Juan Camilo Rairan
+-- Create date: 2026-12-19
+-- Description: Reemplaza el token de renovacion sin extender la vigencia de la sesion
+-- =============================================
 CREATE OR ALTER PROCEDURE dbo.paRenovarSesion @HashAnterior BINARY(32), @HashNuevo BINARY(32)
 AS
 BEGIN
@@ -41,6 +61,11 @@ BEGIN
         AND USU_Activo = 1 AND SES_FechaExpiracion > SYSUTCDATETIME();
 END;
 GO
+-- =============================================
+-- Author: Juan Camilo Rairan
+-- Create date: 2026-12-19
+-- Description: Desactiva la sesion para impedir que vuelva a renovarse
+-- =============================================
 CREATE OR ALTER PROCEDURE dbo.paCerrarSesion @Hash BINARY(32)
 AS
 BEGIN

@@ -18,6 +18,13 @@ public class ManejadorGlobalExcepciones : IExceptionHandler
     public async ValueTask<bool> TryHandleAsync(HttpContext contexto, Exception excepcion,
         CancellationToken cancelacion)
     {
+        if (contexto.RequestAborted.IsCancellationRequested)
+        {
+            contexto.Response.StatusCode = StatusCodes.Status499ClientClosedRequest;
+            _registro.LogInformation("El cliente canceló la solicitud {IdSeguimiento}", contexto.TraceIdentifier);
+            return true;
+        }
+
         ProblemaApi problema = excepcion switch
         {
             ValidationException validacion => new ProblemaApi(contexto, 400,

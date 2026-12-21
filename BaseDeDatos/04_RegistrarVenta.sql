@@ -1,5 +1,10 @@
 USE [GestionEnviosPruebaLT];
 GO
+-- =============================================
+-- Author: Juan Camilo Rairan
+-- Create date: 2026-12-19
+-- Description: Registra la venta y asigna los consecutivos de remesa y factura en una sola transaccion
+-- =============================================
 CREATE OR ALTER PROCEDURE dbo.paRegistrarVenta
     @IdUsuario BIGINT, @VersionTarifas BIGINT, @Participantes NVARCHAR(MAX),
     @Peso DECIMAL(10,2), @Largo DECIMAL(10,2), @Ancho DECIMAL(10,2), @Alto DECIMAL(10,2),
