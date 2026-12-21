@@ -79,6 +79,8 @@ Al iniciar, la API agrega los usuarios, roles, ciudades, tipos de documento, tar
 
 ## 4. Prueba la API desde Swagger
 
+El portal y Swagger tienen flujos de autenticación distintos. Para probar directamente la API desde Swagger usa **Bearer** como se indica abajo. Para probar el portal basta con iniciar sesión desde Angular.
+
 | Usuario de prueba | Clave inicial | Acceso |
 | --- | --- | --- |
 | `operador` | `operador123456` | Registrar y consultar envíos y documentos. |
@@ -93,6 +95,14 @@ Al iniciar, la API agrega los usuarios, roles, ciudades, tipos de documento, tar
 
 3. Copia `resultado.tokenAcceso`. En **Authorize**, pega solo el token, sin escribir `Bearer`.
 4. Ejecuta `GET /api/v1/obtenerCiudades`. Debes recibir el catálogo de ciudades con código HTTP `200`.
+
+## Sesión del portal
+
+El BFF está integrado en la API. Angular usa `/api/v1/portal/` para iniciar, renovar y cerrar la sesión. El servidor conserva el JWT y el token de renovación. Al navegador le entrega el perfil y una cookie `sesionEnvios` con un identificador aleatorio (`HttpOnly`, `Secure`, `SameSite=Strict`). El esquema JWT de .NET valida internamente el acceso y aplica las mismas políticas de roles que en la API directa.
+
+Abre el portal con el origen exacto de `ORIGEN_FRONTEND` (por defecto `http://localhost:4200`). Las solicitudes del portal requieren `X-Portal` y las escrituras comprueban también el origen. En producción usa HTTPS y publica `/api` bajo el mismo origen del portal.
+
+Esta versión mantiene las sesiones del portal en memoria de una instancia. Recargar el navegador conserva la sesión; reiniciar la API requiere volver a ingresar. Para varias instancias se necesita un almacén compartido y coordinación de la renovación.
 
 ## Pruebas unitarias
 

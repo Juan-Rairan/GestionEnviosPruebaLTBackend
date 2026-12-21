@@ -40,7 +40,9 @@ if (aplicacion.Environment.IsDevelopment())
     aplicacion.UseSwaggerUI();
 }
 
+aplicacion.UseRouting();
 aplicacion.UseCors();
+aplicacion.UsarProteccionPortal();
 aplicacion.UseAuthentication();
 aplicacion.UseAuthorization();
 aplicacion.MapControllers();
